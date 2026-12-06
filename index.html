@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Invitation de mariage</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Great+Vibes&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="cover">
+  <h1 class="names-script" id="coverNames"></h1>
+  <div class="env" id="env"><div class="flap"></div><div class="seal"></div></div>
+  <p class="tap">TOUCHEZ LE SCEAU POUR OUVRIR</p>
+</div>
+
+<main id="app">
+  <header class="hero" id="hero">
+    <div class="hero-names"><h1 class="names-script" id="heroNames"></h1></div>
+    <div class="oui">se disent <b>OUI</b></div>
+  </header>
+
+  <section class="intro">
+    <p id="introText"></p>
+    <button class="disc" id="disc" aria-label="Musique">♫</button>
+    <div class="date-script" id="dateScript"></div>
+  </section>
+
+  <section class="story" id="histoire">
+    <div class="rose rose-l"></div>
+    <h2 class="rule" id="storyTitle"></h2>
+    <p id="storyText"></p>
+  </section>
+
+  <section class="theme">
+    <div class="rose rose-r"></div>
+    <h2 class="rule">THÈME</h2>
+    <h3 id="themeTitle"></h3>
+    <p id="themeText"></p>
+    <div class="dancer" id="dancer"></div>
+  </section>
+
+  <section class="welcome">
+    <h2 class="rule">BIENVENUE</h2>
+    <div class="rings"><i></i><i></i></div>
+    <nav class="icons" id="icons"></nav>
+  </section>
+
+  <section class="rsvp" id="rsvp">
+    <h2 class="rule">R.S.V.P</h2>
+    <p id="rsvpText"></p>
+    <p class="deadline" id="deadline"></p>
+    <button class="btn" id="rsvpBtn">CONFIRMER MA PRÉSENCE</button>
+    <div class="photo-oval" id="rsvpPhoto"></div>
+  </section>
+
+  <section class="programme" id="programme">
+    <div class="banner" id="progBanner"></div>
+    <h2 class="rule">PROGRAMME</h2>
+    <div id="progList"></div>
+    <div class="dress" id="dress"></div>
+    <div class="arch"><span class="couple-ico">👫</span></div>
+  </section>
+
+  <section class="lieu" id="lieu">
+    <div class="gallery-arch"><div class="gallery" id="gallery"></div></div>
+    <div class="rose rose-c"></div>
+    <div class="building">🏛️</div>
+    <p id="lieuText"></p>
+    <a class="btn pin" id="mapBtn" target="_blank" rel="noopener">Voir la localisation</a>
+  </section>
+
+  <footer><span id="foot"></span><br>Avec tout notre amour</footer>
+</main>
+
+<div class="modal" id="modal"><form id="form" class="card">
+  <h3>Confirmer ma présence</h3>
+  <label>Présence *</label>
+  <div class="radios"><label><input type="radio" name="p" value="OUI" checked> Oui</label><label><input type="radio" name="p" value="NON"> Non</label></div>
+  <input id="fNom" placeholder="Nom complet *" required>
+  <input id="fTel" placeholder="Téléphone WhatsApp *" required>
+  <select id="fRel"></select>
+  <button class="btn" type="submit">ENVOYER</button>
+  <button class="link" type="button" id="close">Fermer</button>
+</form></div>
+<audio id="audio" loop></audio>
+<script src="script.js"></script>
+</body>
+</html>

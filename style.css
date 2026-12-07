@@ -43,7 +43,7 @@ section {
 }
 
 #app {
-    max-width: 480px;
+    max-width: 680px;
     margin: 0 auto;
     overflow-x: hidden;
     opacity: 0;

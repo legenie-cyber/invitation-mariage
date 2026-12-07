@@ -14,11 +14,13 @@
 }
 
 html {
-    scroll-behavior: smooth
+    scroll-behavior: smooth;
+    overflow-x: hidden
 }
 
 body {
     margin: 0;
+    overflow-x: hidden;
     color: var(--ink);
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 17px;
@@ -43,6 +45,7 @@ section {
 #app {
     max-width: 480px;
     margin: 0 auto;
+    overflow-x: hidden;
     opacity: 0;
     transition: opacity 1s
 }
@@ -217,10 +220,10 @@ section {
 /* hero */
 .hero,
 .intro {
-    width: 100vw;
+    width: 100%;
     max-width: none;
-    margin-left: calc(50% - 50vw);
-    margin-right: calc(50% - 50vw);
+    margin-left: 0;
+    margin-right: 0
 }
 
 .hero {

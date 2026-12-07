@@ -9,7 +9,12 @@ const CONFIG = {
   musicUrl: "",                            // ex: "images/musique.mp3"
   introText: "Parce que l'amour est le plus beau des voyages, nous avons choisi de le poursuivre main dans la main. Joignez-vous à nous pour célébrer notre union.",
   storyTitle: "IL ÉTAIT UNE FOIS, NOUS",
-  storyText: "Deux cœurs, un même chemin. Après des années de complicité, de rires et de promesses, nous avons décidé de nous dire OUI pour la vie. Nous serions honorés de partager ce jour unique avec vous.",
+  storyText: `
+      Deux cœurs qui se sont trouvés au bon endroit, au bon moment.
+    Entre les sourires, les aventures partagées et les projets construits ensemble, leur histoire a grandi doucement, avec amour, confiance et complicité.
+    Aujourd’hui, entourés de leurs familles et de leurs amis les plus chers, ils sont heureux de célébrer un nouvel épisode de leur belle histoire : leur mariage.
+
+    Ce jour sera un souvenir inoubliable, parce qu’ils auront la joie de le vivre à vos côtés.`,
   themeTitle: "WEDDING DANCE",
   themeText: "Venez danser avec nous ! Sur une piste ornée de roses bleues, laissez-vous porter par la musique et l'émotion de cette journée inoubliable.",
   rsvpText: "Veuillez confirmer votre présence",
@@ -28,8 +33,8 @@ const CONFIG = {
 
 // Images : placez vos fichiers dans le dossier images/ (laisser "" pour garder le fond de couleur)
 const IMAGES = {
-  hero: "",            // ex: "images/couple.jpg"  (photo d'accueil en plein écran)
-  rose: "",            // ex: "images/rose.png"    (rose bleue)
+  hero: "./images/jump1987-couple-7286905_1920.jpg",            // ex: "images/couple.jpg"  (photo d'accueil en plein écran)
+  rose: "",            // ex: "/images/Sans titre.png"    (rose bleue)
   dancer: "",          // ex: "images/danse.png"   (silhouette du couple qui danse)
   rsvp: "",            // ex: "images/rsvp.jpg"
   banner: "",          // ex: "images/tables.jpg"  (bandeau du programme)
@@ -37,8 +42,8 @@ const IMAGES = {
 };
 
 const THEMES = {
-  bleu:  { c1: "#1e5fd8", c2: "#cfe4fb", c3: "#f4f9ff", ink: "#1b2f55", accent: "#d9776b" },
-  rose:  { c1: "#c2185b", c2: "#fbd5e3", c3: "#fff6f9", ink: "#4a1230", accent: "#e59a5c" },
+  bleu: { c1: "#1e5fd8", c2: "#cfe4fb", c3: "#f4f9ff", ink: "#1b2f55", accent: "#d9776b" },
+  rose: { c1: "#c2185b", c2: "#fbd5e3", c3: "#fff6f9", ink: "#4a1230", accent: "#e59a5c" },
   sauge: { c1: "#4d7c5a", c2: "#d9e8dc", c3: "#f6faf6", ink: "#1f3326", accent: "#c98f6a" }
 };
 // ===========================================================
@@ -51,7 +56,7 @@ const t = THEMES[CONFIG.theme] || THEMES.bleu;
 Object.entries({ c1: t.c1, c2: t.c2, c3: t.c3, ink: t.ink, accent: t.accent }).forEach(([k, v]) => document.documentElement.style.setProperty("--" + k, v));
 
 document.title = `${CONFIG.bride} & ${CONFIG.groom} – Invitation`;
-$("coverNames").innerHTML = `${CONFIG.bride}<br>&amp;<br>${CONFIG.groom}`;
+$("coverNames").innerHTML = `${CONFIG.bride}<br><span id="esperluette">&amp;</span>${CONFIG.groom}</span>`;
 $("heroNames").innerHTML = `${CONFIG.bride}<br>&amp; ${CONFIG.groom}`;
 $("foot").textContent = `${CONFIG.bride} & ${CONFIG.groom}`;
 $("introText").textContent = CONFIG.introText;
@@ -68,9 +73,9 @@ bg($("hero"), IMAGES.hero); bg($("rsvpPhoto"), IMAGES.rsvp); bg($("progBanner"),
 document.querySelectorAll(".rose").forEach(r => { if (IMAGES.rose) { r.classList.add("has-img"); bg(r, IMAGES.rose); } });
 if (IMAGES.dancer) bg($("dancer"), IMAGES.dancer); else $("dancer").textContent = "💃🕺";
 
-$("progList").innerHTML = CONFIG.program.map(p => `<div class="item"><b>${p.time}</b><div>${p.text}</div></div>`).join("");
-$("dress").innerHTML = CONFIG.dressCodeColors.map(c => `<i style="background:${c}"></i>`).join("");
-$("gallery").innerHTML = IMAGES.gallery.map(() => "<i></i>").join("");
+$("progList").innerHTML = CONFIG.program.map((p, i) => `<div class="item" data-aos="fade-up" data-aos-delay="${100 + i * 120}"><b>${p.time}</b><div>${p.text}</div></div>`).join("");
+$("dress").innerHTML = CONFIG.dressCodeColors.map((c, i) => `<i style="background:${c}" data-aos="zoom-in" data-aos-delay="${i * 120}"></i>`).join("");
+$("gallery").innerHTML = IMAGES.gallery.map((_, i) => `<i data-aos="zoom-in" data-aos-delay="${i * 70}"></i>`).join("");
 [...$("gallery").children].forEach((el, i) => bg(el, IMAGES.gallery[i]));
 
 const ico = d => `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
@@ -79,7 +84,7 @@ $("icons").innerHTML = [
   ["#histoire", "COUPLE", ico("M12 21s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 6-8 11-8 11z")],
   ["#lieu", "LOCALISATION", ico("M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12zM12 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z")],
   ["tel:" + CONFIG.phone, "CONTACT", ico("M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z")]
-].map(([h, l, s]) => `<a href="${h}"><span>${s}</span>${l}</a>`).join("");
+].map(([h, l, s], i) => `<a href="${h}" data-aos="zoom-in" data-aos-delay="${120 + i * 100}"><span>${s}</span>${l}</a>`).join("");
 
 // Enveloppe
 $("env").onclick = () => {
@@ -90,8 +95,12 @@ $("env").onclick = () => {
     p.style.animationDuration = 5 + Math.random() * 5 + "s"; p.style.animationDelay = Math.random() * 2 + "s";
     document.body.appendChild(p); setTimeout(() => p.remove(), 12000);
   }
-  setTimeout(() => { $("cover").classList.add("gone"); $("app").classList.add("show"); }, 900);
-  if (CONFIG.musicUrl) { $("audio").src = CONFIG.musicUrl; $("audio").play().then(() => $("disc").classList.add("on")).catch(() => {}); }
+  setTimeout(() => {
+    $("cover").classList.add("gone");
+    $("app").classList.add("show");
+    AOS.refreshHard();
+  }, 900);
+  if (CONFIG.musicUrl) { $("audio").src = CONFIG.musicUrl; $("audio").play().then(() => $("disc").classList.add("on")).catch(() => { }); }
 };
 
 // Musique
@@ -111,3 +120,12 @@ $("form").onsubmit = e => {
   window.open(`https://wa.me/${CONFIG.phone.replace(/\D/g, "")}?text=${encodeURIComponent(m)}`, "_blank");
   $("modal").classList.remove("on");
 };
+
+// Animations de défilement, avec une cadence douce
+AOS.init({
+  duration: 850,
+  easing: "ease-out-cubic",
+  once: true,
+  offset: 90,
+  anchorPlacement: "top-bottom"
+});

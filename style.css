@@ -319,11 +319,13 @@ section {
 /* roses bleues */
 .rose {
     position: absolute;
+    z-index: 0;
     width: 90px;
     height: 110px;
     font-size: 0;
     background: center/contain no-repeat;
-    opacity: .95
+    opacity: .55;
+    pointer-events: none
 }
 
 .rose:before {
@@ -338,12 +340,12 @@ section {
 }
 
 .rose-l {
-    left: 4px;
+    left: -30px;
     top: 40px
 }
 
 .rose-r {
-    right: 4px;
+    right: -30px;
     top: 24px
 }
 
@@ -356,21 +358,19 @@ section {
 }
 
 .story {
-    padding-left: 110px
+    padding: 36px 26px;
+    text-align: center
 }
 
-.story p,
-.theme p {
-    font-size: 15px;
-    line-height: 1.5
-}
-
-.story .rule {
-    font-size: 20px
+.story>*:not(.rose),
+.theme>*:not(.rose) {
+    position: relative;
+    z-index: 1
 }
 
 .theme {
-    padding-right: 100px
+    padding: 36px 26px;
+    text-align: center
 }
 
 .theme h3 {
@@ -391,22 +391,9 @@ section {
 /* bienvenue */
 .rings {
     margin: 2px auto 14px;
-    height: 30px;
-    position: relative;
-    width: 56px
-}
-
-.rings i {
-    position: absolute;
-    width: 30px;
-    height: 30px;
-    border: 4px solid var(--gold);
-    border-radius: 50%;
-    left: 0
-}
-
-.rings i+i {
-    left: 24px
+    height: 64px;
+    width: 110px;
+    background: center/contain no-repeat
 }
 
 .icons {

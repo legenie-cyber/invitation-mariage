@@ -34,8 +34,9 @@ const CONFIG = {
 // Images : placez vos fichiers dans le dossier images/ (laisser "" pour garder le fond de couleur)
 const IMAGES = {
   hero: "./images/jump1987-couple-7286905_1920.jpg",            // ex: "images/couple.jpg"  (photo d'accueil en plein écran)
-  rose: "",            // ex: "/images/Sans titre.png"    (rose bleue)
-  dancer: "",          // ex: "images/danse.png"   (silhouette du couple qui danse)
+  rose: "./images/file_0000000069d481f4a582eeb0b1fdf029.png",            // ex: "/images/Sans titre.png"    (rose bleue)
+  rings: "./images/file_00000000f67082108f738e5cbd5acc10.png",
+  dancer: "./images/gdj-abstract-3166168_1920.png",          // ex: "images/danse.png"   (silhouette du couple qui danse)
   rsvp: "",            // ex: "images/rsvp.jpg"
   banner: "",          // ex: "images/tables.jpg"  (bandeau du programme)
   gallery: ["", "", "", "", "", "", "", ""]   // 8 tenues / photos
@@ -72,6 +73,7 @@ $("mapBtn").href = CONFIG.mapUrl;
 bg($("hero"), IMAGES.hero); bg($("rsvpPhoto"), IMAGES.rsvp); bg($("progBanner"), IMAGES.banner);
 document.querySelectorAll(".rose").forEach(r => { if (IMAGES.rose) { r.classList.add("has-img"); bg(r, IMAGES.rose); } });
 if (IMAGES.dancer) bg($("dancer"), IMAGES.dancer); else $("dancer").textContent = "💃🕺";
+bg($("ringsImage"), IMAGES.rings);
 
 $("progList").innerHTML = CONFIG.program.map((p, i) => `<div class="item" data-aos="fade-up" data-aos-delay="${100 + i * 120}"><b>${p.time}</b><div>${p.text}</div></div>`).join("");
 $("dress").innerHTML = CONFIG.dressCodeColors.map((c, i) => `<i style="background:${c}" data-aos="zoom-in" data-aos-delay="${i * 120}"></i>`).join("");
